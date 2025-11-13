@@ -1,0 +1,45 @@
+.idea/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# === YII 1.1 СПЕЦИФИЧНОЕ ===
+
+# Runtime — временные файлы, логи, кеш
+protected/runtime/*
+!protected/runtime/.gitignore  # Можно оставить пустой .gitignore чтобы папка существовала
+
+# Assets — компилированные CSS/JS, генерируются автоматически
+assets/*
+!assets/.gitignore
+
+# Загрузки пользователей (если не хотите хранить их в репо)
+uploads/*
+!uploads/.gitignore
+
+# Кеш шаблонов (если используется)
+protected/views_c/*
+
+# === КОМПОЗЕР / ВЕНДОР ===
+vendor/*
+!vendor/.gitignore
+composer.lock
+
+# === Node.js (если есть фронтенд) ===
+node_modules/
+dist/
+npm-debug.log
+yarn.lock
+
+# === Бэкапы и дампы ===
+*.sql
+*.tar.gz
+*.zip
+*.bak
+
+# === Конфигурации с паролями ===
+protected/config/main-local.php
+protected/config/console-local.php
+protected/config/db.php
+protected/config/db_local.php
