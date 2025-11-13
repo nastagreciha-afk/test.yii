@@ -4,12 +4,15 @@ class m251113_085029_tags_table extends CDbMigration
 {
 	public function up()
 	{
+        $this->createTable('tag', array(
+            'id' => 'pk',
+            'name' => 'string NOT NULL',
+        ));
 	}
 
 	public function down()
 	{
-		echo "m251113_085029_tags_table does not support migration down.\n";
-		return false;
+        $this->dropTable('tag');
 	}
 
 	/*

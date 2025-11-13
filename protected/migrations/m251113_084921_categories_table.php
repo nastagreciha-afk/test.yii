@@ -4,12 +4,15 @@ class m251113_084921_categories_table extends CDbMigration
 {
 	public function up()
 	{
+        $this->createTable('category', array(
+            'id' => 'pk',
+            'name' => 'string NOT NULL',
+        ));
 	}
 
 	public function down()
 	{
-		echo "m251113_084921_categories_table does not support migration down.\n";
-		return false;
+        $this->dropTable('category');
 	}
 
 	/*
