@@ -28,15 +28,17 @@ class CategoryController extends Controller
 	{
 		return array(
 			array('allow',  // allow all users to perform 'index' and 'view' actions
-				'actions'=>array('index','view'),
+				'actions'=>array('index','view','listApi'),
 				'users'=>array('*'),
 			),
 			array('allow', // allow authenticated user to perform 'create' and 'update' actions
 				'actions'=>array('create','update'),
+                //'users'=>array('*'),
                 'expression'=>'Yii::app()->user->role === "admin"',
 			),
 			array('allow', // allow admin user to perform 'admin' and 'delete' actions
 				'actions'=>array('admin','delete'),
+                //'users'=>array('*'),
                 'expression'=>'Yii::app()->user->role === "admin"',
 			),
 			array('deny',  // deny all users
@@ -124,10 +126,7 @@ class CategoryController extends Controller
 	 */
 	public function actionIndex()
 	{
-		$dataProvider=new CActiveDataProvider('Category');
-		$this->render('index',array(
-			'dataProvider'=>$dataProvider,
-		));
+        $this->render('index');
 	}
 
 	/**
@@ -172,4 +171,32 @@ class CategoryController extends Controller
 			Yii::app()->end();
 		}
 	}
+    public function actionListApi()
+    {
+        $categories = Category::model()->with('tags')->findAll();
+        $data = [];
+
+        foreach ($categories as $cat) {
+            $tags = [];
+            foreach ($cat->tags as $tag) {
+                $tags[] = [
+                    'id' => $tag->id,
+                    'name' => $tag->name,
+                    'url' => $this->createUrl('tag/view', ['id' => $tag->id])
+                ];
+            }
+
+            $data[] = [
+                'id' => $cat->id,
+                'name' => $cat->name,
+                'url' => $this->createUrl('category/view', ['id' => $cat->id]),
+                'tags' => $tags
+            ];
+        }
+
+        header('Content-Type: application/json');
+        echo CJSON::encode($data);
+        Yii::app()->end();
+    }
+
 }

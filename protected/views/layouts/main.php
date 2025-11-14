@@ -16,6 +16,20 @@
 	<link rel="stylesheet" type="text/css" href="<?php echo Yii::app()->request->baseUrl; ?>/css/form.css">
 
 	<title><?php echo CHtml::encode($this->pageTitle); ?></title>
+    <!-- Подключение Vue.js глобально -->
+    <?php
+    Yii::app()->clientScript->registerScriptFile(
+        'https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js',
+        CClientScript::POS_HEAD
+    );
+    ?>
+    <?php
+    Yii::app()->clientScript->registerScriptFile(Yii::app()->baseUrl.'/js/vue/components/CategoryItem.js', CClientScript::POS_END);
+    Yii::app()->clientScript->registerScriptFile(Yii::app()->baseUrl.'/js/vue/components/CategoryList.js', CClientScript::POS_END);
+    Yii::app()->clientScript->registerScriptFile(Yii::app()->baseUrl.'/js/vue/components/TagItem.js', CClientScript::POS_END);
+    Yii::app()->clientScript->registerScriptFile(Yii::app()->baseUrl.'/js/vue/components/TagList.js', CClientScript::POS_END);
+    Yii::app()->clientScript->registerScriptFile(Yii::app()->baseUrl.'/js/vue/app.js', CClientScript::POS_END);
+    ?>
 </head>
 
 <body>

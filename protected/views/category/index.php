@@ -15,8 +15,7 @@ endif;
 ?>
 
 <h1>Categories</h1>
+<div id="app">
+    <category-list :categories="categories"></category-list>
+</div>
 
-<?php $this->widget('zii.widgets.CListView', array(
-	'dataProvider'=>$dataProvider,
-	'itemView'=>'_view',
-)); ?>
