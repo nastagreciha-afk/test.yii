@@ -26,7 +26,9 @@ class Users extends CActiveRecord
 		// NOTE: you should only define rules for those attributes that
 		// will receive user inputs.
 		return array(
-			array('username, password', 'required'),
+			array('username, password, role', 'required'),
+            array('role', 'in', 'range' => array('admin', 'user')),
+            array('username', 'unique', 'message' => 'user already exists'),
 			array('username', 'length', 'max'=>50),
 			array('password', 'length', 'max'=>32),
 			// The following rule is used by search().
@@ -34,8 +36,21 @@ class Users extends CActiveRecord
 			array('id, username, password', 'safe', 'on'=>'search'),
 		);
 	}
+    protected function beforeSave()
+    {
+        if ($this->isNewRecord) {
+            $this->password = CPasswordHelper::hashPassword($this->password);
+        }
+        else {
+            if ($this->password !== $this->getOldAttribute('password')) {
+                $this->password = CPasswordHelper::hashPassword($this->password);
+            }
+        }
+        return parent::beforeSave();
+    }
 
-	/**
+
+    /**
 	 * @return array relational rules.
 	 */
 	public function relations()
@@ -53,6 +68,7 @@ class Users extends CActiveRecord
 	{
 		return array(
 			'id' => 'ID',
+            'role' => 'Role',
 			'username' => 'Username',
 			'password' => 'Password',
 		);

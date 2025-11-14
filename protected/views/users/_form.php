@@ -26,10 +26,18 @@
 	</div>
 
 	<div class="row">
-		<?php echo $form->labelEx($model,'password'); ?>
-		<?php echo $form->passwordField($model,'password',array('size'=>32,'maxlength'=>32)); ?>
-		<?php echo $form->error($model,'password'); ?>
-	</div>
+        <?php echo $form->labelEx($model,'password'); ?>
+        <?php echo $form->passwordField($model,'password',array('size'=>32,'maxlength'=>32)); ?>
+        <?php echo $form->error($model,'password'); ?>
+    </div>
+    <div class="row">
+        <?php echo $form->labelEx($model,'role'); ?>
+        <?php echo $form->dropDownList($model,'role',array(
+            'admin' => 'Администратор',
+            'user' => 'Пользователь',
+        )); ?>
+        <?php echo $form->error($model,'role'); ?>
+    </div>
 
 	<div class="row buttons">
 		<?php echo CHtml::submitButton($model->isNewRecord ? 'Create' : 'Save'); ?>
